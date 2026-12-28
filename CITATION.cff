@@ -1,6 +1,7 @@
-cff-version: 1.2.0
+cff-version: "1.1.0"
 message: "Please cite this work if you use the manuscript or the accompanying verification code."
 type: software
+date-released: 2026-12-27
 title: "Sharp affine-line Furstenberg bounds in all dimensions"
 authors:
   - family-names: Peng
@@ -16,4 +17,5 @@ keywords:
   - Hausdorff dimension
   - affine lines
   - geometric measure theory
+  - exceptional sets
   - mutual information

@@ -895,16 +895,60 @@ def content_and_examples():
           numerators,"numerator sets,",products,"trace bounds")
 
 
+def list_selection():
+    # Independent input and time with unequal rational weights. Test every
+    # nonempty selection on a 3 by 3 product. The list at time x consists
+    # of the distinct ordinates of the selected pairs at that time.
+    lines, times = [1,3,5], [1,2,4]
+    rows = [(0,2),(2,-2),(1,0)]
+    W = sum(lines)*sum(times)
+    trimmed = cases = 0
+    for mask in range(1,1<<9):
+        hits = [(i,x) for i,x in product(range(3),repeat=2)
+                if mask & (1 << (3*i+x))]
+        occ = Counter()
+        lists = defaultdict(set)
+        for i,x in hits:
+            occ[i] += times[x]
+            a,b = rows[i]
+            lists[x].add(2*a+b*x)
+        B = sum(lines[i]*t for i,t in occ.items())
+        events = []
+        for i,x in hits:
+            if 2*W*occ[i] < B*sum(times):
+                continue
+            a,b = rows[i]
+            z = 2*a+b*x
+            events.append((lines[i]*times[x],i,x,(x//2,z),z))
+        D = sum(e[0] for e in events)
+        assert 0 < B <= 2*D <= 2*B
+        trimmed += D < B
+        H,I = experiment(events)
+        rhs = fsum(w*log2(sum(times)/occ[i]) for w,i,*_ in events)/D
+        marginal = Counter()
+        for w,i,x,y,z in events:
+            marginal[x] += w
+        kl = fsum(v*log2(v*sum(times)/(D*times[x]))
+                  for x,v in marginal.items())/D
+        assert abs(rhs-I(1,2)-kl) < 1e-10
+        assert I(1,2) <= rhs+1e-10 <= log2(2*W/B)+2e-10
+        assert I(1,3) <= I(1,2)+H(4,2)-H(2)+1e-10
+        assert H(4,2)-H(2) <= log2(max(map(len,lists.values())))+1e-10
+        cases += 1
+    assert trimmed and cases == 511
+    print("lists:",cases,"nonempty selections,",trimmed,"trimmed")
+
+
 def end_reductions():
-    # Work at 1/16 increments through 40 rows. Minimize the dimension
-    # visited by the two elementary reductions in both orders.
+    # Work at 1/16 increments through 40 rows. Follow the admissible
+    # reduction at each step and check its stopping rule.
     D = 16
     budgets = freq = end = 0
     for m in range(2,41):
         for t in range(1,2*m*D+1):
             e = 2*m*D-t
-            k0 = max(2, (min(t,e)+D-1)//D)
-            assert 2 <= k0 <= m
+            k0 = max(1, (min(t,e)+D-1)//D)
+            assert 1 <= k0 <= m
             h,u = m,t
             while h > k0:
                 if u <= D*(h-1):
@@ -918,10 +962,11 @@ def end_reductions():
                     freq += 1
             assert (h,u) == (k0,t-2*D*(m-k0) if t>m*D else t)
             assert 0 < u <= 2*h*D
-            if h>2:
+            if h>1:
                 assert (h-1)*D < u < (h+1)*D
-            if t <= 2*D or e <= 2*D:
-                assert h==2
+            if min(t,e) <= 2*D:
+                assert h <= 2
+                assert (h == 1) == (min(t,e) <= D)
                 end += 1
             for p,N in ((0,20),(7,8),(16,16),(69,105)):
                 assert -2*p*t-2*D*(N-p)+p*t == -2*D*N-p*(t-2*D)
@@ -984,5 +1029,6 @@ if __name__ == "__main__":
     recovery()
     peeling()
     content_and_examples()
+    list_selection()
     end_reductions()
     print("PASS: finite checks only. The theorem and analytic inputs are not machine-proved.")

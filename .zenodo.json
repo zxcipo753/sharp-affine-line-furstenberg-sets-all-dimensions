@@ -1,0 +1,27 @@
+{
+  "title": "Sharp affine-line Furstenberg bounds in all dimensions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-27",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We determine the least Hausdorff dimension of a set in Euclidean space meeting each line of a given family in a set of prescribed dimension. The bound holds for arbitrary sets in every dimension and is attained by compact examples. We also give sharp exceptional set estimates for the projections (a,b) ↦ a + xb on pairs of vectors, with a single compact extremizer for all thresholds. A weighted projection estimate yields a volume bound for planks with two equal short axes and identifies the relation between the density power and the decay of the projection tail. A companion Lean 4 archive covering the graph-chart endpoint and supporting lemmas is included.",
+  "keywords": [
+    "Furstenberg sets",
+    "Hausdorff dimension",
+    "affine lines",
+    "geometric measure theory",
+    "exceptional sets",
+    "mutual information"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.1.0"
+}
